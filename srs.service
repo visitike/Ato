@@ -1,0 +1,15 @@
+[Unit]
+Description=SRS (Simple Realtime Server)
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/srs/trunk
+ExecStart=/opt/srs/trunk/objs/srs -c /opt/srs/trunk/conf/srs.conf
+Restart=always
+RestartSec=5
+LimitNOFILE=8192
+
+[Install]
+WantedBy=multi-user.target
